@@ -1,0 +1,17 @@
+﻿@model SafeVault.Models.UserInput
+
+<h2>SafeVault User Form</h2>
+
+<form asp-action="Submit" method="post">
+    <div>
+        <label>Username:</label>
+        <input asp-for="Username" />
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input asp-for="Email" type="email" />
+    </div>
+
+    <button type="submit">Submit</button>
+</form>

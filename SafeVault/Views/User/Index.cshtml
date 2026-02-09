@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "User Index";
+}
+
+<h1>SafeVault User Area</h1>
+@if (Context.Session.GetString("Username") == null)
+{
+    <p>
+        <a asp-controller="Auth" asp-action="Login">Login</a>
+        <a asp-controller="Auth" asp-action="Register">Register</a>
+    </p>
+}
+@if (Context.Session.GetString("Username") != null)
+{
+    <p>
+        <a asp-controller="Auth" asp-action="Logout">Logout</a>
+    </p>
+}
+
+
+@if (Context.Session.GetString("Role") == "admin")
+{
+    <p>
+        <a asp-controller="Admin" asp-action="Dashboard">Go to Admin Dashboard</a>
+    </p>
+}
+
+<p>
+    <a asp-controller="User" asp-action="Submit" class="btn btn-primary">
+        Go to User Form
+    </a>
+</p>
+
